@@ -3,6 +3,7 @@ package platform
 import (
 	"encoding/csv"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"net/http"
 	"slices"
@@ -575,6 +576,8 @@ func (a *App) API(pattern, min string, h Handler) {
 				_ = c.JSON(422, Row{"error": ue.Error()})
 			} else if err == ErrNotFound {
 				_ = c.JSON(404, Row{"error": "not found"})
+			} else if errors.Is(err, ErrForbidden) {
+				_ = c.JSON(403, Row{"error": "this key may not do that"})
 			} else {
 				_ = c.JSON(500, Row{"error": "internal error"})
 			}
