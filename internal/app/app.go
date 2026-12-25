@@ -27,6 +27,7 @@ CREATE INDEX IF NOT EXISTS ix_due ON captures(due) WHERE kind='task' AND done=0 
 CREATE TABLE IF NOT EXISTS media(capture_id INTEGER PRIMARY KEY REFERENCES captures(id) ON DELETE CASCADE, workspace_id INTEGER NOT NULL, type TEXT NOT NULL, size INTEGER NOT NULL, data BLOB NOT NULL);
 CREATE INDEX IF NOT EXISTS ix_media ON media(workspace_id,size);
 CREATE VIRTUAL TABLE IF NOT EXISTS words USING fts5(text, seen, tokenize='porter unicode61 remove_diacritics 2');
+INSERT INTO words(words,rank) VALUES('secure-delete',1);
 CREATE TRIGGER IF NOT EXISTS captures_new AFTER INSERT ON captures BEGIN INSERT INTO words(rowid,text,seen) VALUES(new.id,new.text,new.seen); END;
 CREATE TRIGGER IF NOT EXISTS captures_edit AFTER UPDATE OF text,seen ON captures BEGIN UPDATE words SET text=new.text,seen=new.seen WHERE rowid=new.id; END;
 CREATE TRIGGER IF NOT EXISTS captures_gone AFTER DELETE ON captures BEGIN DELETE FROM words WHERE rowid=old.id; END;
