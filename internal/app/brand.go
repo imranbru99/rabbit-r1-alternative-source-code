@@ -33,7 +33,9 @@ var Brand = platform.Brand{
 	Nav: []platform.NavItem{
 		{Href: "/app/journal", Label: "Journal", Icon: "book", Min: "viewer"}, {Href: "/app/pockets", Label: "Pockets", Icon: "folder", Min: "viewer"}, {Href: "/app/actions", Label: "Taught actions", Icon: "play", Min: "viewer"}, {Href: "/app/devices", Label: "Phones", Icon: "mic", Min: "viewer"}, {Href: "/app/credentials", Label: "Keys", Icon: "key", Min: "manager"}, {Href: "/app/senses", Label: "Models", Icon: "cpu", Min: "manager"},
 	},
-	Metrics:   map[string]string{"questions": "model answers"},
+	Metrics: map[string]string{"questions": "model answers"},
+	Post: platform.Post{Title: "Catch it first, sort it later", Summary: "A thought on a building site has about five seconds.",
+		Body: "Your hands are full, the phone is in a pocket and the idea is good. If catching it takes longer than the thought itself, it is gone.\n\nSpeak or type it as it comes, without a title and without a folder. Sort once a day at a table, with coffee. Half of the notes will turn out to be finished already, and the others now have your full attention.\n\nThimble has one button for this, and it also catches when there is no connection. What it does with a note is shown to you before it happens."},
 	About:     []string{"A good thought lasts about as long as it takes to unlock a phone, find an app and wait for it to load.", "Thimble shortens that to one press of the thumb. It is made for people who work standing up: on site, in the shop, on the train. What they catch belongs to them and stays on a server they control."},
 	DocsIntro: "Send captures from other tools, ask from a script and confirm actions through the REST API.",
 }
