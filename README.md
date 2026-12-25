@@ -157,6 +157,7 @@ Run the checks with `go vet ./... && go test ./...`.
 - The browser tests ran in Chrome with a phone-sized window and a simulated microphone. The app was not tried on physical phones or in Safari.
 - Speech and image models were tested against a local stand-in server, not a hosted provider.
 - Relative times such as "tomorrow at 9" are understood in English only.
+- When a member is removed, their phones lose access at once, but their private captures stay in the database. Nobody else can see them in the app.
 - Photos can be JPEG or PNG. The pocket app converts other formats where the browser can read them.
 
 - One server process per database. SQLite suits small and medium teams, not multi-server clusters.
