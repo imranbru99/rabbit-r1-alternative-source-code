@@ -259,7 +259,7 @@ func (s *service) journalRoutes() {
 }
 
 func guard(s string) string {
-	if s != "" && strings.ContainsAny(s[:1], "=+-@\t\r") {
+	if formulaStart(s) {
 		return "'" + s
 	}
 	return s
@@ -332,4 +332,10 @@ func (s *service) export(c *ctx) error {
 		}
 	}
 	return z.Close()
+}
+
+// formulaStart tells whether a spreadsheet could run the text as a formula, also after blanks or with full-width signs.
+func formulaStart(s string) bool {
+	t := strings.TrimLeft(s, " \t\r\n\u00a0\ufeff\u3000")
+	return t != "" && strings.ContainsRune("=+-@＝＋－＠", []rune(t)[0]) || s != "" && strings.ContainsRune("\t\r", rune(s[0]))
 }

@@ -67,7 +67,7 @@ func post(ctx context.Context, m agent.Model, path, kind string, body io.Reader,
 	if m.Key != "" {
 		rq.Header.Set("Authorization", "Bearer "+m.Key)
 	}
-	rs, err := agent.Client(m.AllowPrivate, 90*time.Second).Do(rq)
+	rs, err := agent.ModelClient(m.AllowPrivate, 90*time.Second).Do(rq)
 	if err != nil {
 		return err
 	}
